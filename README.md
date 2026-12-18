@@ -38,6 +38,7 @@ Os containers são descritos como unidades Quadlet e gerenciados pelo systemd. D
 
 ## Ferramentas para administrar a biblioteca musical
 
+- spotDL (opcional): localizar áudio e aplicar metadados a partir de links de referência; não exporta os downloads offline do Spotify.
 - MusicBrainz Picard: editar tags e incorporar capas aos arquivos de áudio.
 - Arquivos (GNOME) via SFTP ou `rsync`: transferir arquivos entre o computador e o servidor.
 - Navidrome: indexar tags, capas incorporadas, imagens de capa na pasta e playlists `.m3u`/`.m3u8`.
