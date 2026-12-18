@@ -1,0 +1,16 @@
+[Unit]
+Description=Navidrome
+
+[Container]
+Image=docker.io/deluan/navidrome:latest
+ContainerName=navidrome
+Volume=/srv/navidrome/data:/data:Z
+Volume=/srv/musicas:/music:Z,ro
+PublishPort=4533:4533/tcp
+Environment=ND_SCANSCHEDULE=1h
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

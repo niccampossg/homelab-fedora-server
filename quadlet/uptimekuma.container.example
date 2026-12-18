@@ -1,0 +1,14 @@
+[Unit]
+Description=Uptime Kuma
+
+[Container]
+Image=docker.io/louislam/uptime-kuma:2
+ContainerName=uptimekuma
+Volume=/srv/uptimekuma/data:/app/data:Z
+PublishPort=3001:3001/tcp
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

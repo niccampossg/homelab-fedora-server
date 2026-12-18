@@ -1,0 +1,17 @@
+[Unit]
+Description=AdGuard Home
+
+[Container]
+Image=docker.io/adguard/adguardhome:latest
+ContainerName=adguard
+Volume=/srv/adguard/work:/opt/adguardhome/work:Z
+Volume=/srv/adguard/conf:/opt/adguardhome/conf:Z
+PublishPort=53:53/tcp
+PublishPort=53:53/udp
+PublishPort=3000:3000/tcp
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
