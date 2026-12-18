@@ -23,6 +23,64 @@ Artista/
 
 O Navidrome também reconhece capas incorporadas e nomes comuns como `folder.jpg` e `front.jpg`.
 
+## Obter e organizar arquivos com spotDL
+
+O spotDL é uma ferramenta de código aberto que usa links do Spotify para identificar faixas e metadados, e procura o áudio no provedor configurado. **Não exporta os arquivos offline do Spotify Premium**, e o resultado não é garantidamente sem perdas: a qualidade depende da fonte encontrada. Use somente áudio que você tenha direito de armazenar.
+
+### Preparação inicial
+
+No Fedora do computador usado para organizar a biblioteca, crie um ambiente Python isolado e instale o spotDL:
+
+```bash
+python3 -m venv "$HOME/spotdl-env"
+source "$HOME/spotdl-env/bin/activate"
+python -m pip install --upgrade spotdl
+spotdl --download-ffmpeg
+spotdl --download-deno
+mkdir -p "$HOME/downloads-musica"
+```
+
+`spotdl --download-ffmpeg` e `spotdl --download-deno` preparam dependências usadas pela ferramenta. Em novos terminais, ative novamente o ambiente com `source "$HOME/spotdl-env/bin/activate"`.
+
+### Baixar um álbum
+
+Copie o link do álbum no Spotify, entre na pasta local de downloads e rode:
+
+```bash
+cd "$HOME/downloads-musica"
+spotdl download "https://open.spotify.com/album/ID_DO_ALBUM" \
+  --audio youtube-music youtube \
+  --threads 2 \
+  --output "{artist}/{album}/{track-number} - {title}.{output-ext}"
+```
+
+Troque `ID_DO_ALBUM` pelo identificador do álbum. Deixe o link entre aspas. A estrutura de saída organiza as faixas por artista e álbum e inclui número e título da faixa no nome do arquivo.
+
+### Baixar uma playlist do Navidrome
+
+Para além dos arquivos de áudio, peça ao spotDL para criar um `.m3u8` com a ordem da playlist:
+
+```bash
+cd "$HOME/downloads-musica"
+spotdl download "https://open.spotify.com/playlist/ID_DA_PLAYLIST" \
+  --audio youtube-music youtube \
+  --threads 2 \
+  --output "{artist}/{album}/{track-number} - {title}.{output-ext}" \
+  --m3u "{list}.m3u8"
+```
+
+O arquivo da playlist é criado na pasta de saída, com caminhos relativos às faixas. Envie tanto as pastas de áudio quanto o `.m3u8` para a raiz `/srv/musicas`; o Navidrome pode então importá-lo como playlist.
+
+### Completar downloads incompletos
+
+Examine a saída do spotDL para identificar faixas baixadas e faixas que falharam. Rode o mesmo comando novamente para tentar preencher ausências; por padrão, arquivos que já existem são ignorados. Se o serviço de origem pedir confirmação humana ou bloquear temporariamente as solicitações, pare e tente mais tarde em vez de repetir rapidamente.
+
+Use o MusicBrainz Picard para conferir/corrigir tags e capas quando uma faixa não for identificada corretamente.
+
+### Qualidade de áudio
+
+O spotDL não transforma uma fonte com perdas em áudio sem perdas. A opção `--bitrate` controla a conversão de saída; uma taxa maior pode aumentar o arquivo sem recuperar qualidade que não existia na fonte. Para comparar opções de formato e bitrate, consulte `spotdl download --help` e a documentação do projeto spotDL.
+
 ## Transferir do computador para o servidor
 
 Com `rsync`, substitua o caminho local e `x.x.x.x` pelos valores da sua instalação:
